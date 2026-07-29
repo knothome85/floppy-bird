@@ -23,6 +23,13 @@ export const metadata: Metadata = {
   title: "Floopy Bird — One Tap. One More Try.",
   description:
     "A fast, responsive arcade game. Flap through the pipes, chase your best score, and stay airborne.",
+  manifest: "/manifest.webmanifest",
+  applicationName: "Floopy Bird",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Floopy Bird",
+  },
   openGraph: {
     title: "Floopy Bird — One Tap. One More Try.",
     description:
@@ -47,6 +54,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
+    apple: "/icon-192.png",
   },
 };
 

@@ -211,6 +211,11 @@ export default function Home() {
   const [sound, setSound] = useState(true);
 
   useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        // The game remains playable when service workers are unavailable.
+      });
+    }
     const savedBest = Number(localStorage.getItem("floopy-best") || 0);
     const timer = window.setTimeout(() => setBest(savedBest), 0);
     return () => window.clearTimeout(timer);
