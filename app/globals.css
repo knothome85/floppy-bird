@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --font-geist-mono: "Arial Black", "Courier New", monospace;
   --ink: #082a32;
   --cream: #fff8e9;
   --orange: #f06734;

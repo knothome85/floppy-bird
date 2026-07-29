@@ -1,11 +1,13 @@
 const CACHE_NAME = "floopy-bird-v1";
+const SCOPE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, "");
+const scoped = (path) => `${SCOPE_PATH}${path}`;
 const APP_SHELL = [
-  "/",
-  "/manifest.webmanifest",
-  "/favicon.svg",
-  "/icon-192.png",
-  "/icon-512.png",
-  "/og.png"
+  scoped("/"),
+  scoped("/manifest.webmanifest"),
+  scoped("/favicon.svg"),
+  scoped("/icon-192.png"),
+  scoped("/icon-512.png"),
+  scoped("/og.png")
 ];
 
 self.addEventListener("install", (event) => {
@@ -41,10 +43,10 @@ self.addEventListener("fetch", (event) => {
       fetch(event.request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("/", copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(scoped("/"), copy));
           return response;
         })
-        .catch(() => caches.match("/"))
+        .catch(() => caches.match(scoped("/")))
     );
     return;
   }
